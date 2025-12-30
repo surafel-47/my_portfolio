@@ -30,7 +30,7 @@
 }
 
 html {
-    scroll-behavior: smooth;
+  scroll-behavior: smooth;
   color-scheme: light;
 }
 
@@ -64,9 +64,9 @@ html.dark {
 
 body {
   font-family: "Inter", sans-serif;
-   font-family: monospace;
-   word-spacing: 2px;
-   letter-spacing: -0.5px;
+  font-family: monospace;
+  word-spacing: 2px;
+  letter-spacing: -0.5px;
 }
 
 .font-display {
@@ -112,7 +112,6 @@ body {
 .animated-underline-white:hover::after {
   width: 100%;
 }
-
 
 /* Animated fill effect for buttons */
 .animated-fill {
@@ -160,7 +159,6 @@ body {
   width: 100%;
 }
 
-
 /* Gradient text effect */
 .gradient-text {
   background: linear-gradient(to right, var(--accent), var(--secondary));
@@ -185,9 +183,6 @@ body {
   box-shadow: 0 0 20px rgba(var(--accent), 0.7);
 }
 
-
-
-
 /* Boxy containers */
 .box {
   transition: all 0.3s ease;
@@ -198,8 +193,9 @@ body {
   box-shadow: 8px 8px 1px rgba(0, 0, 0, 0.2);
 }
 
-
-
+.dark .box:hover {
+  box-shadow: 8px 8px 1px rgba(255, 255, 255, 0.227);
+}
 
 /* Scrollbar width */
 ::-webkit-scrollbar {

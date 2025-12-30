@@ -1,5 +1,5 @@
 // import ProfileImage from "/profile.jpg";
-import ProfileImage from "../assets/react.svg";
+import ProfileImage from "../assets/profile.jpg";
 import { ContactInfos } from "../data/contact-info.js";
 
 export default function HeroSection() {
