@@ -7,6 +7,7 @@ export default function ProjectDetailView() {
   const navigate = useNavigate();
   const [project, setProject] = useState(null);
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
+  const [isFullscreen, setIsFullscreen] = useState(false);
 
   useEffect(() => {
     // Flatten projects to find the one with the matching slug
@@ -24,6 +25,26 @@ export default function ProjectDetailView() {
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
+
+  useEffect(() => {
+    const handleKeyDown = (e) => {
+      if (e.key === "Escape") setIsFullscreen(false);
+      if (e.key === "ArrowRight") nextImage();
+      if (e.key === "ArrowLeft") prevImage();
+    };
+
+    if (isFullscreen) {
+      document.body.style.overflow = "hidden";
+      window.addEventListener("keydown", handleKeyDown);
+    } else {
+      document.body.style.overflow = "unset";
+    }
+
+    return () => {
+      document.body.style.overflow = "unset";
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [isFullscreen]);
 
   if (!project) return null;
 
@@ -61,8 +82,11 @@ export default function ProjectDetailView() {
         </div>
 
         {/* Hero Media Display (Larger) */}
-        <div className="relative bg-muted overflow-hidden border border-border shadow-sm mb-8">
-          <div className="aspect-[16/9] md:h-[750px] w-full">
+        <div className="relative group bg-muted overflow-hidden border border-border shadow-sm mb-8">
+          <div
+            className="aspect-[16/9] md:h-[750px] w-full cursor-zoom-in"
+            onClick={() => setIsFullscreen(true)}
+          >
             {project.media[currentImageIndex]?.match(/\.(mp4|webm|ogg)$/i) ? (
               <video
                 src={`/${project.media[currentImageIndex]}`}
@@ -81,18 +105,33 @@ export default function ProjectDetailView() {
             )}
           </div>
 
+          {/* Fullscreen Toggle Button */}
+          <button
+            onClick={() => setIsFullscreen(true)}
+            className="absolute top-4 right-4 p-3 bg-black/50 hover:bg-black/80 text-white rounded-lg opacity-0 group-hover:opacity-100 transition-all backdrop-blur-md z-10"
+            title="Expand View"
+          >
+            <i className="fas fa-expand-alt"></i>
+          </button>
+
           {/* Navigation Arrows */}
           {project.media.length > 1 && (
             <>
               <button
-                onClick={prevImage}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  prevImage();
+                }}
                 className="absolute left-6 top-1/2 -translate-y-1/2 p-2 md:p-4 bg-black/50 hover:bg-black/80 text-white rounded-full transition-all backdrop-blur-md"
                 aria-label="Previous image"
               >
                 <i className="fas fa-chevron-left text-sm md:text-xl"></i>
               </button>
               <button
-                onClick={nextImage}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  nextImage();
+                }}
                 className="absolute right-6 top-1/2 -translate-y-1/2 p-2 md:p-4 bg-black/50 hover:bg-black/80 text-white rounded-full transition-all backdrop-blur-md"
                 aria-label="Next image"
               >
@@ -152,7 +191,7 @@ export default function ProjectDetailView() {
             <h3 className="text-lg font-semibold text-foreground mb-2">
               About
             </h3>
-            <p className="text-muted-foreground leading-relaxed">
+            <p className="text-muted-foreground leading-relaxed whitespace-pre-line">
               {project.fullDescription || project.description}
             </p>
           </div>
@@ -206,6 +245,68 @@ export default function ProjectDetailView() {
           </div>
         </div>
       </div>
+
+      {/* Fullscreen Overlay Lightbox */}
+      {isFullscreen && (
+        <div className="fixed inset-0 z-[100] bg-black/95 backdrop-blur-xl flex flex-col items-center justify-center animate-in fade-in duration-300">
+          {/* Close Button */}
+          <button
+            onClick={() => setIsFullscreen(false)}
+            className="absolute top-6 right-6 p-4 text-white/70 hover:text-white hover:bg-white/10 rounded-full transition-all z-20"
+          >
+            <i className="fas fa-times text-2xl"></i>
+          </button>
+
+          {/* Main Content */}
+          <div className="w-full h-full flex items-center justify-center p-4 md:p-12 relative">
+            {project.media[currentImageIndex]?.match(/\.(mp4|webm|ogg)$/i) ? (
+              <video
+                src={`/${project.media[currentImageIndex]}`}
+                className="max-w-full max-h-full object-contain shadow-2xl"
+                controls
+                autoPlay
+                playsInline
+              />
+            ) : (
+              <img
+                src={`/${project.media[currentImageIndex]}`}
+                alt={project.title}
+                className="max-w-full max-h-full object-contain shadow-2xl select-none"
+              />
+            )}
+
+            {/* Lightbox Navigation */}
+            {project.media.length > 1 && (
+              <>
+                <button
+                  onClick={prevImage}
+                  className="absolute left-4 md:left-8 p-4 md:p-6 text-white/50 hover:text-white hover:bg-white/5 rounded-full transition-all"
+                >
+                  <i className="fas fa-arrow-left text-2xl md:text-4xl"></i>
+                </button>
+                <button
+                  onClick={nextImage}
+                  className="absolute right-4 md:right-8 p-4 md:p-6 text-white/50 hover:text-white hover:bg-white/5 rounded-full transition-all"
+                >
+                  <i className="fas fa-arrow-right text-2xl md:text-4xl"></i>
+                </button>
+              </>
+            )}
+          </div>
+
+          {/* Info Footer */}
+          <div className="absolute bottom-6 left-0 right-0 flex flex-col items-center gap-2 pointer-events-none">
+            <p className="text-white/90 text-lg font-medium drop-shadow-md px-4 text-center">
+              {project.title}
+            </p>
+            {project.media.length > 1 && (
+              <p className="text-white/50 font-mono text-sm tracking-widest">
+                {currentImageIndex + 1} / {project.media.length}
+              </p>
+            )}
+          </div>
+        </div>
+      )}
     </main>
   );
 }
