@@ -1,9 +1,9 @@
 import { useState, useEffect } from "react";
-import ProjectDetailModal from "../components/ProjectDetails";
+import { useNavigate } from "react-router-dom";
 
 export default function ProjectPreview({ project }) {
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
-  const [isModalOpen, setIsModalOpen] = useState(false);
+  const navigate = useNavigate();
 
   useEffect(() => {
     if (!project.media || project.media.length === 0) return;
@@ -21,19 +21,44 @@ export default function ProjectPreview({ project }) {
   return (
     <>
       <div
-        className="group border-[1px] overflow-hidden box cursor-pointer"
-        onClick={() => setIsModalOpen(true)}
+        className="group border-[1px] overflow-hidden box cursor-pointer transition-all hover:border-primary/50"
+        onClick={() => navigate(`/projects/${project.slug}`)}
       >
         {/* Image Carousel Container */}
         <div className="relative h-64 md:h-[500px] overflow-hidden">
-          <img
-            src={currentImage}
-            alt={project.title}
-            className="w-full h-full object-cover transform transition-transform duration-700 ease-in-out group-hover:scale-110"
-          />
+          {project.media?.[currentImageIndex]?.match(/\.(mp4|webm|ogg)$/i) ? (
+            <div className="relative w-full h-full">
+              <video
+                src={currentImage}
+                className="w-full h-full object-cover transform transition-transform duration-700 ease-in-out group-hover:scale-110"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  const video = e.target;
+                  if (video.paused) {
+                    video.play();
+                  } else {
+                    video.pause();
+                  }
+                }}
+                playsInline
+                muted
+              />
+              <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+                <div className="bg-black/30 backdrop-blur-sm p-4 rounded-full border border-white/20 group-hover:scale-110 transition-transform">
+                  <i className="fas fa-play text-white text-2xl"></i>
+                </div>
+              </div>
+            </div>
+          ) : (
+            <img
+              src={currentImage}
+              alt={project.title}
+              className="w-full h-full object-cover transform transition-transform duration-700 ease-in-out group-hover:scale-110"
+            />
+          )}
 
           {/* Overlay */}
-          <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/50 to-black/90 opacity-0 group-hover:opacity-200 transition-opacity duration-500 flex flex-col justify-between p-6">
+          <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/50 to-black/90 opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex flex-col justify-between p-6 pointer-events-none">
             <div>
               <p className="text-sm text-white/80 line-clamp-3">
                 {project.description}
@@ -86,13 +111,6 @@ export default function ProjectPreview({ project }) {
           </div>
         </div>
       </div>
-
-      {isModalOpen && (
-        <ProjectDetailModal
-          project={project}
-          onClose={() => setIsModalOpen(false)}
-        />
-      )}
     </>
   );
 }

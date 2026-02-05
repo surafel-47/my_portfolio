@@ -26,7 +26,7 @@ export default function ProjectDetailModal({ project, onClose }) {
 
   const prevImage = () => {
     setCurrentImageIndex(
-      (prev) => (prev - 1 + project.media.length) % project.media.length
+      (prev) => (prev - 1 + project.media.length) % project.media.length,
     );
   };
 
@@ -73,13 +73,30 @@ export default function ProjectDetailModal({ project, onClose }) {
             {/* Image Slider */}
             <div className="relative bg-muted">
               <div className="aspect-video md:aspect-auto md:h-96 overflow-hidden">
-                <img
-                  src={
-                    project.media[currentImageIndex] || "/projectFallback.svg"
-                  }
-                  alt={`${project.title} - Image ${currentImageIndex + 1}`}
-                  className="w-full h-full object-contain"
-                />
+                {project.media[currentImageIndex]?.match(
+                  /\.(mp4|webm|ogg)$/i,
+                ) ? (
+                  <video
+                    src={project.media[currentImageIndex]}
+                    className="w-full h-full object-contain"
+                    controls
+                    onClick={(e) => {
+                      if (e.target.paused) {
+                        e.target.play();
+                      } else {
+                        e.target.pause();
+                      }
+                    }}
+                  />
+                ) : (
+                  <img
+                    src={
+                      project.media[currentImageIndex] || "/projectFallback.svg"
+                    }
+                    alt={`${project.title} - Image ${currentImageIndex + 1}`}
+                    className="w-full h-full object-contain"
+                  />
+                )}
               </div>
 
               {/* Navigation Arrows */}
@@ -123,11 +140,24 @@ export default function ProjectDetailModal({ project, onClose }) {
                         : "border-border hover:border-primary/50"
                     }`}
                   >
-                    <img
-                      src={image || "/projectFallback.svg"}
-                      alt={`Thumbnail ${idx + 1}`}
-                      className="w-full h-full object-cover"
-                    />
+                    {image?.match(/\.(mp4|webm|ogg)$/i) ? (
+                      <div className="relative w-full h-full">
+                        <video
+                          src={image}
+                          className="w-full h-full object-cover"
+                          muted
+                        />
+                        <div className="absolute inset-0 flex items-center justify-center bg-black/20">
+                          <i className="fas fa-play text-white text-xs"></i>
+                        </div>
+                      </div>
+                    ) : (
+                      <img
+                        src={image || "/projectFallback.svg"}
+                        alt={`Thumbnail ${idx + 1}`}
+                        className="w-full h-full object-cover"
+                      />
+                    )}
                   </button>
                 ))}
               </div>
