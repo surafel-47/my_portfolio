@@ -8,6 +8,21 @@ export const projects = {
         "A Python Django Web-portal for Ethiopian Road Authority. Axle Load/Veichle Load Managment and Monitoring System",
       liveLink: "https://irams.era.gov.et/",
       media: [
+        "projects/uwm/_1.png",
+        "projects/uwm/_2.png",
+        "projects/uwm/_3.png",
+        "projects/uwm/_4.webm",
+      ],
+      tech_stack: ["Python", "Django", "PostgreSQL", "HTML/CSS"],
+    },
+    {
+      title: "Ethiopian Road Authority Web-portal",
+      pinned: true,
+
+      description:
+        "A Python Django Web-portal for Ethiopian Road Authority. Axle Load/Veichle Load Managment and Monitoring System",
+      liveLink: "https://irams.era.gov.et/",
+      media: [
         "projects/EraRasm/2.png",
         "projects/EraRasm/3.png",
         "projects/EraRasm/1.png",
@@ -75,20 +90,20 @@ export const projects = {
     },
   ],
   mobile: [
-    {
-      title: "Crooze Ride share app App",
-      description:
-        "A Ride Share applications for children in school where parents can moniter/live track there assigned drivers and ensure safety. This is made for Crooze Company for contracutal work and there for I'm unable to share the src code",
-      // githubLink: "https://github.com/mobile1",
-      // liveLink: "https://crooze.com",
-      media: [
-        "projects/crooze/1.jpg",
-        "projects/crooze/2.jpg",
-        "projects/crooze/3.jpg",
-        "projects/crooze/4.jpg",
-      ],
-      tech_stack: ["Flutter", "Provider", "API Integration", "Google Maps"],
-    },
+    // {
+    //   title: "Crooze Ride share app App",
+    //   description:
+    //     "A Ride Share applications for children in school where parents can moniter/live track there assigned drivers and ensure safety. This is made for Crooze Company for contracutal work and there for I'm unable to share the src code",
+    //   // githubLink: "https://github.com/mobile1",
+    //   // liveLink: "https://crooze.com",
+    //   media: [
+    //     "projects/crooze/1.jpg",
+    //     "projects/crooze/2.jpg",
+    //     "projects/crooze/3.jpg",
+    //     "projects/crooze/4.jpg",
+    //   ],
+    //   tech_stack: ["Flutter", "Provider", "API Integration", "Google Maps"],
+    // },
     {
       title: "School Facial Recogintion Based Attendance App",
       description:
@@ -129,51 +144,30 @@ export const projects = {
       ],
       tech_stack: ["Flutter", "API", "Provider", "Open Weather API"],
     },
-    {
-      title: "Mercury Shopping App",
-      description:
-        "An Ecommerce Application for customers shopping, it has backend ASP.NET server made and Intergrated.",
-      githubLink: "https://github.com/surafel-47/mercury_shopping_app",
-      media: [
-        "projects/Shopping/1.jpg",
-        "projects/Shopping/2.jpg",
-        "projects/Shopping/3.jpg",
-        "projects/Shopping/4.jpg",
-      ],
-      tech_stack: ["Flutter", "Provider", "API Integration", "ASP.NET"],
-    },
-    {
-      title: "Calculator App",
-      description:
-        "A fast and simple calulator for computing maths expressions. Has DarkMode and uses State Proivider Package!",
-      githubLink: "https://github.com/surafel-47/calculator_app",
-      media: [
-        "projects/Calculator/1.jpg",
-        "projects/Calculator/2.jpg",
-      ],
-      tech_stack: ["Flutter", "Provider"],
-    },
+    // {
+    //   title: "Mercury Shopping App",
+    //   description:
+    //     "An Ecommerce Application for customers shopping, it has backend ASP.NET server made and Intergrated.",
+    //   githubLink: "https://github.com/surafel-47/mercury_shopping_app",
+    //   media: [
+    //     "projects/Shopping/1.jpg",
+    //     "projects/Shopping/2.jpg",
+    //     "projects/Shopping/3.jpg",
+    //     "projects/Shopping/4.jpg",
+    //   ],
+    //   tech_stack: ["Flutter", "Provider", "API Integration", "ASP.NET"],
+    // },
+    // {
+    //   title: "Calculator App",
+    //   description:
+    //     "A fast and simple calulator for computing maths expressions. Has DarkMode and uses State Proivider Package!",
+    //   githubLink: "https://github.com/surafel-47/calculator_app",
+    //   media: ["projects/Calculator/1.jpg", "projects/Calculator/2.jpg"],
+    //   tech_stack: ["Flutter", "Provider"],
+    // },
     // Add more mobile projects as needed
   ],
-  csharp: [
-    {
-      title: "Zues Supermarket/shop Inventory Managment Program",
-      description:
-        "A WinForm application with SQL server database that is related A shops Inventory Managment. Both admin and from desk chashier can log into the program and access different capabilities like Invertory modification and creating/logging transactions",
-      githubLink: "https://github.com/surafel-47/Zues_Supermarket_mgt",
-      media: [
-        "projects/CSharp/1.png",
-        "projects/CSharp/2.png",
-        "projects/CSharp/3.png",
-        "projects/CSharp/4.png",
-        "projects/CSharp/5.png",
-      ],
-      tech_stack: ["C#", "WinForms", "SQL Server", "Entity Framework"],
-    },
-    // Add more C# projects as needed
-  ],
 };
-
 
 export const certificates = [
   {
@@ -182,11 +176,11 @@ export const certificates = [
     issuedBy: "MMCY TECH",
     issuedByLink: "https://mmcy.com",
     image: "/certificates/mmcy_full_stack/preview.png",
-    downloadLink: "/certificates/mmcy_full_stack/Surafel Zewdu - Full Stack Web Dev Certificate.pdf",
+    downloadLink:
+      "/certificates/mmcy_full_stack/Surafel Zewdu - Full Stack Web Dev Certificate.pdf",
     issueDate: "",
     expiryDate: "",
     credentialId: "",
     credentialUrl: "",
   },
 ];
-
