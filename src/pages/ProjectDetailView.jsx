@@ -47,9 +47,9 @@ export default function ProjectDetailView() {
         {/* Back Button */}
         <Link
           to="/projects"
-          className="inline-flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors mb-8 group"
+          className="inline-flex text-lg items-center gap-2 text-muted-foreground animated-underline transition-colors mb-8 group"
         >
-          <i className="fas fa-arrow-left transition-transform group-hover:-translate-x-1"></i>
+          <i className="fas fa-arrow-left transition-transform group-hover:-translate-x-1 "></i>
           Back to Projects
         </Link>
 

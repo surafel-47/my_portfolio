@@ -1,19 +1,26 @@
 export const projects = {
   web: [
     {
-      title: "Ethiopian Road Authority Web-portal",
-      slug: "ethiopian-road-authority-portal",
+      title: "Upper West Farmers Market Booth Reservation Portal",
+      slug: "upper-west-farmers-market",
       pinned: true,
       description:
-        "A Python Django Web-portal for Ethiopian Road Authority. Axle Load/Veichle Load Managment and Monitoring System",
-      liveLink: "https://irams.era.gov.et/",
+        "A Web Portal for booth rentals at for an indoor farmers market in Atlanta, USA. Built for a US client, the system allows vendors to browse available booths, make reservations, and complete secure payments. Features include real-time availability calendar, automated confirmations, admin dashboard for market organizers, and end-to-end Stripe payment integration with webhooks for payment status handling.",
       media: [
         "projects/uwm/_1.png",
         "projects/uwm/_2.png",
         "projects/uwm/_3.png",
         "projects/uwm/_4.webm",
       ],
-      tech_stack: ["Python", "Django", "PostgreSQL", "HTML/CSS"],
+      tech_stack: [
+        "Nuxt.js",
+        "Vue.js",
+        "Stripe Payments",
+        "Supabase",
+        "Supabase Edge Functions",
+        "Supabase Storage",
+        "PostgreSQL",
+      ],
     },
     {
       title: "Ethiopian Road Authority Web-portal",
