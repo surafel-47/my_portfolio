@@ -29,16 +29,16 @@ jobs:
       - name: Build
         run: npm run build
 
+      # Fix React Router SPA routing for GitHub Pages & Netlify
+      - name: Add SPA redirects
+        run: |
+          cp dist/index.html dist/404.html || true
+          echo '/* /index.html 200' > dist/_redirects || true
+
       # 5. Deploy to GitHub Pages
       - name: Deploy
         uses: peaceiris/actions-gh-pages@v3
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: ./build
+          publish_dir: ./dist
           keep_files: true
-
-      # Optional: fix React Router SPA routing
-      - name: Add redirect for SPA
-        if: success()
-        run: |
-          echo '/* /index.html 200' > build/_redirects || true

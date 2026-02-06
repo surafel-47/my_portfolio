@@ -137,10 +137,9 @@ export const projects = {
         "A mobile App i made with flutter that uses the Open Weather API to fetch and show the current weather around different cities across the world. This app uses flutter state provider making it seemlessly fast!",
       githubLink: "https://github.com/surafel-47/wefweatherapp",
       media: [
-        "projects/WeatherApp/1.jpg",
-        "projects/WeatherApp/2.jpg",
-        "projects/WeatherApp/3.jpg",
-        "projects/WeatherApp/4.jpg",
+        "projects/WeatherApp/1.png",
+        "projects/WeatherApp/2.png",
+        "projects/WeatherApp/3.png",
       ],
       tech_stack: ["Flutter", "API", "Provider", "Open Weather API"],
     },
