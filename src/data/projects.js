@@ -39,6 +39,20 @@ export const projects = {
       tech_stack: ["Python", "Django", "PostgreSQL", "HTML/CSS"],
     },
     {
+      title: "The Ledger Luxury Residential Apartments",
+      slug: "the-ledger",
+      pinned: true,
+      description:
+        "A luxury apartment website built on WordPress with integrated KnockCRM for lead management and lead capture workflows. Features elegant property showcases, inquiry forms, and seamless CRM integration for tracking prospective residents.",
+      media: [
+        "projects/TheLedger/1.png",
+        "projects/TheLedger/2.png",
+        "projects/TheLedger/3.png",
+      ],
+      liveLink: "https://theledger29th.com/",
+      tech_stack: ["WordPress", "KnockCRM", "Lead Capture Integration"],
+    },
+    {
       title: "Et Legal Chatbot",
       slug: "et-legal-chatbot",
       pinned: true,

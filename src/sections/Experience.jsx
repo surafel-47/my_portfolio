@@ -1,10 +1,10 @@
 export default function Experience() {
   return (
     <>
-      <div class="max-w-[80vw] mx-auto bg-foreground h-[1px] mb-7"></div>
+      <div class="max-w-[90vw] my-15 mx-auto bg-foreground h-[1px]"></div>
       <section
         id="experience"
-        className="py-5 max-w-6xl mx-auto bg-gradient-to-b from-background to-background"
+        className="py-5 max-w-7xl mx-auto bg-gradient-to-b from-background to-background"
       >
         <div className="container mx-auto px-4">
           <h2 className="text-3xl font-bold mb-12 text-center text-foreground ">
@@ -36,31 +36,27 @@ export default function Experience() {
                   </div>
                   <ul className="text-secondary-text text-sm list-disc list-inside space-y-3">
                     <li>
-                      <strong>Internal Asset Management System:</strong>{" "}
-                      Developed a unified system for:
-                      <ul className="list-disc list-inside ml-5 space-y-1">
-                        <li>Item requests & purchase requisitions</li>
-                        <li>Asset movement tracking</li>
-                        <li>
-                          Improved reporting efficiency across departments
-                        </li>
-                      </ul>
+                      Developed a unified internal <strong>Asset Management system</strong>
+                      used across departments for item requests, purchase
+                      requisitions, and asset movement tracking, improving
+                      operational visibility and reporting workflows.
                     </li>
                     <li>
-                      <strong class="font-bold">Automated KPI Reports:</strong>{" "}
-                      Built 20+ reports to:
-                      <ul className="list-disc list-inside ml-5 space-y-1">
-                        <li>Enable faster ISO evaluations</li>
-                        <li>Support data-driven decision-making</li>
-                      </ul>
+                      Built automated reporting pipelines generating 20+ <strong>KPI</strong>
+                      and <strong>ISO evaluation reports</strong>, enabling faster data
+                      analysis and more efficient decision-making processes.
                     </li>
                     <li>
-                      <strong>HR System QA:</strong> Conducted testing to:
-                      <ul className="list-disc list-inside ml-5 space-y-1">
-                        <li>Identify and fix 15+ critical bugs</li>
-                        <li>Resolve 40+ minor issues</li>
-                        <li>Enhance system reliability and security</li>
-                      </ul>
+                      Designed and developed a self-service <strong>Help Desk</strong> and
+                      support management system for handling company internal
+                      ticket submissions, issue tracking, and internal
+                      support workflows.
+                    </li>
+                    <li>
+                      Worked on the development of a full-suite <strong>booth
+                      reservation and booking platform</strong> with
+                      customer-facing interfaces, reservation management,
+                      and <strong>payment integration</strong> capabilities.
                     </li>
                   </ul>
                 </div>
@@ -82,14 +78,14 @@ export default function Experience() {
                     </div>
                   </div>
                   <p className="text-secondary-text mb-3 text-sm">
-                    Developed a Python-based web portal for Heavy Vehicles Load
+                    Developed a <strong>Python-based</strong> web portal for Heavy Vehicles Load
                     registration system used throughout the country.
                   </p>
                   <ul className="list-disc pl-5 space-y-1 text-sm text-secondary-text">
-                    <li>Developed Axle Load Management Module</li>
-                    <li>Implemented Road Condition Inspection System</li>
-                    <li>Integrated Telebirr Payment System</li>
-                    <li>Enhanced Reporting Dashboard</li>
+                    <li>Developed <strong>Axle Load Management Module</strong></li>
+                    <li>Implemented <strong>Road Condition Inspection System</strong></li>
+                    <li>Integrated <strong>Telebirr Payment System</strong></li>
+                    <li>Enhanced <strong>Reporting Dashboard</strong></li>
                   </ul>
                 </div>
 
@@ -110,7 +106,7 @@ export default function Experience() {
                     </div>
                   </div>
                   <p className="text-secondary-text text-sm">
-                    Worked on mobile applications with React Native and Flutter
+                    Worked on mobile applications with <strong>React Native</strong> and <strong>Flutter</strong>
                     for Crooze Shared Ride School App
                   </p>
                 </div>
@@ -141,8 +137,8 @@ export default function Experience() {
                     </div>
                   </div>
                   <p className="text-secondary-text text-sm">
-                    FullStack Development Training in Vue.js and
-                    Node.js(Express)
+                    FullStack Development Training in <strong>Vue.js</strong> and
+                    <strong>Node.js (Express)</strong>
                   </p>
                 </div>
 
@@ -163,7 +159,7 @@ export default function Experience() {
                     </div>
                   </div>
                   <p className="text-secondary-text text-sm">
-                    HiLCoE College, Addis Ababa
+                    <strong>HiLCoE College</strong>, Addis Ababa
                   </p>
                 </div>
 
@@ -184,7 +180,7 @@ export default function Experience() {
                     </div>
                   </div>
                   <p className="text-secondary-text text-sm">
-                    Cloud computing fundamentals and Azure services training
+                    <strong>Cloud computing</strong> fundamentals and <strong>Azure services</strong> training
                   </p>
                 </div>
               </div>

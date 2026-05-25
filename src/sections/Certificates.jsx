@@ -3,8 +3,9 @@ import { certificates } from "../data/projects";
 export default function CertificatesSection() {
   return (
     <>
-      <section id="certificates" className="pb-10  max-w-[80vw] mx-auto px-4">
-        <div class="max-w-[80vw] mx-auto bg-foreground h-[1px] mb-7"></div>
+      <div class="max-w-[90vw] my-15 mx-auto bg-foreground h-[1px]"></div>
+
+      <section id="certificates" className="pb-10  max-w-7xl mx-auto px-4">
 
         {/* Section Header */}
         <div className="mb-16 text-center">

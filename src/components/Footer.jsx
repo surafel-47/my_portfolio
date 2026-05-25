@@ -39,7 +39,7 @@ export default function Footer() {
 
   return (
     <footer className="border-t border-border bg-[#121212] text-white backdrop-blur-sm ">
-      <div className="max-w-[80vw] mx-auto px-4 py-16">
+      <div className="max-w-7xl mx-auto px-4 py-16">
         {/* Footer Content Grid */}
         <div className="grid md:grid-cols-3 gap-12 mb-12">
           {/* Brand Section */}
