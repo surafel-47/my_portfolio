@@ -160,7 +160,7 @@ export const projects = {
       slug: "addis-times-blog",
       pinned: true,
       description:
-        "A blog Sharing Site made with Vue.js, Tailwind and backend with Node.js(Express) and MongoDB. Users can create, read, update, and delete their blogs. It has a user authentication system and uses JWT for token-based authentication.",
+        "A blog sharing site built with Vue.js, Tailwind CSS, Node.js (Express), and MongoDB. Supports full CRUD workflows and JWT token-based authentication.",
       githubLink: "https://github.com/surafel-47/blog_mmcy",
       // liveLink: "https://project2.com",
       media: [
@@ -188,10 +188,10 @@ export const projects = {
   ],
   mobile: [
     {
-      title: "School Facial Recogintion Based Attendance App",
+      title: "School Facial Recognition Attendance App",
       slug: "school-facial-recognition-attendance",
       description:
-        "An AI Platform for student attendance management where both students and teachers can login in moniter there class attendance and stats, it uses AI to scan the students present in the class room base on classroom photo and facial recongintion techonology!",
+        "An AI platform for student attendance management where students and teachers can log in to monitor class attendance and stats. Uses facial recognition to identify students present from a classroom photo.",
       githubLink: "https://github.com/surafel-47/hilcoe_attendance_app",
       media: [
         "projects/AttendanceApp/1.webp",
@@ -203,7 +203,7 @@ export const projects = {
       title: "Wallpaper App",
       slug: "wallpaper-app",
       description:
-        "Mobile App made with flutter using pixabay API's to Fetch Wallpaper from there backend. Users can see trending Wallpaper, Recent Wallpaper and Search Wallpapers. Users can save, and Download there favorite images. Has DarkMode feature. Uses flutter state provider.",
+        "Mobile app built with Flutter using the Pixabay API to browse trending and recent wallpapers, search by keyword, and save or download favorites. Includes dark mode and state management.",
       githubLink: "https://github.com/surafel-47/wally_wallpaperapp",
       media: ["projects/WallpaperApp/1.webp"],
       tech_stack: ["Flutter", "API", "State Management"],
@@ -212,7 +212,7 @@ export const projects = {
       title: "Wef Mobile Weather App",
       slug: "wef-mobile-weather",
       description:
-        "A mobile App i made with flutter that uses the Open Weather API to fetch and show the current weather around different cities across the world. This app uses flutter state provider making it seemlessly fast!",
+        "A mobile app built with Flutter using the OpenWeather API to fetch and display current weather across cities worldwide, with Provider state management for fast updates.",
       githubLink: "https://github.com/surafel-47/wefweatherapp",
       media: ["projects/WeatherApp/1.webp"],
       tech_stack: ["Flutter", "API", "Provider", "Open Weather API"],
