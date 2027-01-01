@@ -205,12 +205,7 @@ export const projects = {
       description:
         "Mobile App made with flutter using pixabay API's to Fetch Wallpaper from there backend. Users can see trending Wallpaper, Recent Wallpaper and Search Wallpapers. Users can save, and Download there favorite images. Has DarkMode feature. Uses flutter state provider.",
       githubLink: "https://github.com/surafel-47/wally_wallpaperapp",
-      media: [
-        "projects/WallpaperApp/_1.png",
-        "projects/WallpaperApp/1.png",
-        "projects/WallpaperApp/2.png",
-        "projects/WallpaperApp/3.png",
-      ],
+      media: ["projects/WallpaperApp/1.webp"],
       tech_stack: ["Flutter", "API", "State Management"],
     },
     {
@@ -219,11 +214,7 @@ export const projects = {
       description:
         "A mobile App i made with flutter that uses the Open Weather API to fetch and show the current weather around different cities across the world. This app uses flutter state provider making it seemlessly fast!",
       githubLink: "https://github.com/surafel-47/wefweatherapp",
-      media: [
-        "projects/WeatherApp/1.png",
-        "projects/WeatherApp/2.png",
-        "projects/WeatherApp/3.png",
-      ],
+      media: ["projects/WeatherApp/1.webp"],
       tech_stack: ["Flutter", "API", "Provider", "Open Weather API"],
     },
   ],

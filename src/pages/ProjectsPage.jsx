@@ -238,7 +238,6 @@ export default function ProjectsPage() {
   );
   const otherWeb = webProjects.filter((p) => !p.featured);
   const otherMobile = mobileProjects.filter((p) => !p.featured);
-  const totalCount = webProjects.length + mobileProjects.length;
 
   return (
     <main className="min-h-screen bg-background pt-32 pb-24">
@@ -254,9 +253,6 @@ export default function ProjectsPage() {
               aria-hidden="true"
               className="hidden md:block flex-1 h-[1px] bg-foreground/60 mt-3"
             />
-            <span className="font-mono text-xs uppercase tracking-widest text-secondary-text whitespace-nowrap">
-              {String(totalCount).padStart(2, "0")} shipped works
-            </span>
           </div>
           <p className="font-poppins text-sm sm:text-base text-secondary-text max-w-2xl mt-5 leading-relaxed">
             Selected case studies alongside web and mobile applications built
