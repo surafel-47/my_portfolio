@@ -1,83 +1,86 @@
 import { certificates } from "../data/projects";
 
 export default function CertificatesSection() {
+  const isSingle = certificates.length === 1;
+
   return (
-    <>
-      <div class="max-w-[90vw] my-15 mx-auto bg-foreground h-[1px]"></div>
+    <section
+      id="certificates"
+      className="py-20 md:py-24 px-6 md:px-12 max-w-7xl mx-auto"
+    >
+      {/* Section Header */}
+      <div className="text-center mb-14 md:mb-16">
+        <h2 className="font-poppins text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight">
+          <span className="text-foreground">My </span>
+          <span className="text-outline">Certifications</span>
+        </h2>
+        <p className="font-poppins text-sm sm:text-base text-secondary-text max-w-xl mx-auto mt-4">
+          Professional certifications and bootcamps I&apos;ve completed.
+        </p>
+      </div>
 
-      <section id="certificates" className="pb-10  max-w-7xl mx-auto px-4">
-
-        {/* Section Header */}
-        <div className="mb-16 text-center">
-          <h2 className="text-4xl md:text-5xl font-bold mb-4 text-foreground text-balance">
-            Certifications
-          </h2>
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            Professional certifications and bootcamps I've Compeleted
-          </p>
-        </div>
-
-        {/* Certificates Grid */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {certificates.map((certificate) => (
-            <div key={certificate.id} className="cursor-pointer">
-              <CertificateCard certificate={certificate} />
-            </div>
-          ))}
-        </div>
-      </section>
-    </>
+      {/* Certificates Grid */}
+      <div
+        className={
+          isSingle
+            ? "max-w-md mx-auto"
+            : "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
+        }
+      >
+        {certificates.map((certificate) => (
+          <CertificateCard key={certificate.id} certificate={certificate} />
+        ))}
+      </div>
+    </section>
   );
 }
 
 function CertificateCard({ certificate }) {
   return (
-    <div className="group border border-border overflow-hidden hover:border-primary transition-all duration-300 hover:shadow-lg hover:shadow-primary/20">
-      {/* Image Container */}
-      <div className="relative h-64 md:h-80 bg-muted overflow-hidden">
+    <article className="group border border-foreground bg-background card-shadow overflow-hidden">
+      {/* Image Preview */}
+      <div className="relative bg-secondary overflow-hidden">
         <img
-          src={
-            certificate.image ||
-            "/placeholder.svg?height=320&width=400&query=certificate"
-          }
+          src={certificate.image || "/projectFallback.svg"}
           alt={certificate.title}
-          className="w-full h-full object-cover hover:scale-125 transition-transform duration-300"
+          className="w-full h-64 sm:h-72 object-cover transition-transform duration-300 group-hover:scale-105"
         />
-
-        {/* Hover Overlay */}
-        <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/50 to-black/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
-          <p className="text-sm text-white/80">{certificate.issueDate}</p>
-        </div>
+        {certificate.issueDate && (
+          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-5">
+            <p className="font-mono text-xs text-white/90">
+              {certificate.issueDate}
+            </p>
+          </div>
+        )}
       </div>
 
-      {/* Card Footer - Outside Image */}
-      <div className="p-4 border-t border-border">
-        {/* Title */}
-        <h3 className="text-lg font-bold text-foreground mb-3 text-balance line-clamp-2">
+      {/* Card Footer */}
+      <div className="p-5 border-t border-foreground">
+        <h3 className="font-poppins text-lg font-bold text-foreground mb-2 leading-snug">
           {certificate.title}
         </h3>
 
-        {/* Issued By */}
-        <div className="mb-4 flex gap-3">
-          <p className="text-sm text-muted-foreground mb-1">Issued by</p>
+        <div className="mb-5 flex items-center gap-2 text-sm">
+          <span className="text-secondary-text">Issued by</span>
           <a
             href={certificate.issuedByLink}
-            className="text-primary hover:underline font-bold underline text-sm"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-foreground font-bold underline underline-offset-4 decoration-foreground/40 hover:decoration-foreground transition-colors"
           >
             {certificate.issuedBy}
           </a>
         </div>
 
-        {/* Download Button */}
         <a
           href={certificate.downloadLink}
           download
-          className="w-full flex items-center justify-center gap-2 px-4 py-2 border border-foreground bg-foreground text-background hover:text-foreground animated-fill-opp  text-sm font-medium"
+          className="w-full flex items-center justify-center gap-2 px-4 py-3 border border-foreground bg-foreground text-background hover:text-foreground animated-fill-opp btn-shadow font-mono text-sm font-bold cursor-pointer"
         >
           <i className="fas fa-download text-xs"></i>
           Download
         </a>
       </div>
-    </div>
+    </article>
   );
 }

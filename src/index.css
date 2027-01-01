@@ -94,6 +94,10 @@ body {
   }
 }
 
+.card-shadow {
+  box-shadow: 5px 5px 0 var(--btn-shadow);
+}
+
 .btn-shadow {
   box-shadow: 5px 5px 0 var(--btn-shadow);
   transition: transform 0.1s ease, box-shadow 0.1s ease, color 0.3s ease,

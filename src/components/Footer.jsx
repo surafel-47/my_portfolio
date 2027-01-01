@@ -6,25 +6,18 @@ export default function Footer() {
   const location = useLocation();
   const navigate = useNavigate();
 
-  const footerLinks = [
-    {
-      title: "Navigation",
-      links: [
-        { label: "Home", link: "/" },
-        { label: "Projects", link: "/projects" },
-        { label: "Certificates", link: "#certificates" },
-        { label: "Contact", link: "#contact" },
-      ],
-    },
-    {
-      title: "Social",
-      links: ContactInfos.map((info) => ({
-        label: info.label,
-        href: info.link,
-        icon: info.icon,
-      })),
-    },
+  const navLinks = [
+    { label: "Home", link: "/" },
+    { label: "Experience", link: "#experience" },
+    { label: "Projects", link: "/projects" },
+    { label: "Certifications", link: "#certificates" },
+    { label: "Skills", link: "#skills" },
+    { label: "Contact", link: "#contact" },
   ];
+
+  const footerSocials = ContactInfos.filter(
+    (info) => info.label !== "Telegram" && info.label !== "GitHub"
+  );
 
   const scrollToSection = (hash) => {
     if (location.pathname !== "/") {
@@ -37,96 +30,117 @@ export default function Footer() {
     }
   };
 
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
   return (
-    <footer className="border-t border-border bg-[#121212] text-white backdrop-blur-sm ">
-      <div className="max-w-7xl mx-auto px-4 py-16">
-        {/* Footer Content Grid */}
-        <div className="grid md:grid-cols-3 gap-12 mb-12">
-          {/* Brand Section */}
-          <div>
-            <h3 className="text-xl font-bold  mb-2">Surafel Zewdu</h3>
-            <p className="">Full Stack Developer</p>
+    <footer className="bg-[#0e0e0e] text-white border-t border-white/10">
+      <div className="max-w-7xl mx-auto px-6 md:px-12 pt-16 pb-10">
+        {/* Main Footer Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-12 pb-12 border-b border-white/15">
+          {/* Brand */}
+          <div className="md:col-span-5 space-y-4">
+            <NavLink
+              to="/"
+              onClick={scrollToTop}
+              className="inline-block font-poppins font-extrabold text-3xl leading-[1.02] tracking-tight text-white"
+            >
+              <span className="block">Surafel</span>
+              <span className="block text-transparent [-webkit-text-stroke:1px_#ffffff]">
+                Zewdu.
+              </span>
+            </NavLink>
+            <p className="font-poppins text-base text-white/70 max-w-sm leading-relaxed">
+              AI &amp; Full Stack Developer building reliable, clean, and
+              high-performance digital products.
+            </p>
+            <button
+              onClick={scrollToTop}
+              className="inline-flex items-center gap-2 font-mono text-sm text-white/80 hover:text-white border border-white/25 hover:border-white px-4 py-2.5 transition-colors cursor-pointer"
+            >
+              <span>Back to top</span>
+              <i className="fas fa-arrow-up text-xs"></i>
+            </button>
           </div>
 
-          {/* Links Sections */}
-          {footerLinks.map((section) => (
-            <div key={section.title}>
-              <h4 className="text-sm font-semibold  mb-4 uppercase tracking-wide">
-                {section.title}
-              </h4>
-              <ul className="space-y-2">
-                {section.links.map((link) => (
-                  <li key={link.label}>
-                    {link.href ? (
-                      <a
-                        href={link.href}
-                        target={
-                          link.href.startsWith("http") ? "_blank" : undefined
-                        }
-                        rel={
-                          link.href.startsWith("http")
-                            ? "noopener noreferrer"
-                            : undefined
-                        }
-                        className="flex items-center gap-2"
-                      >
-                        {link.icon && <i className={link.icon}></i>}
-                        <span className="animated-underline-white">
-                          {link.label}
-                        </span>
-                      </a>
-                    ) : link.link.startsWith("#") ? (
-                      <NavLink
-                        to="/"
-                        onClick={(e) => {
-                          e.preventDefault();
-                          scrollToSection(link.link);
-                        }}
-                        className=" flex items-center gap-2"
-                      >
-                        <span className="animated-underline-white">
-                          {link.label}
-                        </span>
-                      </NavLink>
-                    ) : (
-                      <NavLink
-                        to={link.link}
-                        className="text-muted-foreground flex items-center gap-2"
-                      >
-                        <span className="animated-underline-white">
-                          {link.label}
-                        </span>
-                      </NavLink>
-                    )}
+          {/* Navigation */}
+          <div className="md:col-span-3">
+            <h4 className="font-mono text-sm uppercase tracking-widest text-white/55 mb-5">
+              Navigation
+            </h4>
+            <ul className="space-y-3 text-base">
+              {navLinks.map((item) => (
+                <li key={item.label}>
+                  {item.link.startsWith("#") ? (
+                    <button
+                      onClick={() => scrollToSection(item.link)}
+                      className="text-white/80 hover:text-white animated-underline-white cursor-pointer"
+                    >
+                      {item.label}
+                    </button>
+                  ) : (
+                    <NavLink
+                      to={item.link}
+                      onClick={item.link === "/" ? scrollToTop : undefined}
+                      className="text-white/80 hover:text-white animated-underline-white"
+                    >
+                      {item.label}
+                    </NavLink>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Social */}
+          <div className="md:col-span-4">
+            <h4 className="font-mono text-sm uppercase tracking-widest text-white/55 mb-5">
+              Connect
+            </h4>
+            <ul className="grid grid-cols-2 gap-x-6 gap-y-3.5 text-base">
+              {footerSocials.map((info) => {
+                const isExternal = info.link.startsWith("http");
+                return (
+                  <li key={info.id}>
+                    <a
+                      href={info.link}
+                      target={isExternal ? "_blank" : undefined}
+                      rel={isExternal ? "noopener noreferrer" : undefined}
+                      className="inline-flex items-center gap-2.5 text-white/80 hover:text-white group"
+                    >
+                      <i className={`${info.icon} text-base w-5 text-center`}></i>
+                      <span className="animated-underline-white">
+                        {info.label}
+                      </span>
+                    </a>
                   </li>
-                ))}
-              </ul>
-            </div>
-          ))}
+                );
+              })}
+            </ul>
+          </div>
         </div>
 
-        {/* Divider */}
-        <div className="border-t border-white mb-8"></div>
-
-        {/* Bottom Section */}
-        <div className="flex flex-col md:flex-row items-center justify-between gap-4">
-          <p className="text-sm">
+        {/* Bottom Bar */}
+        <div className="pt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-sm text-white/65">
+          <p className="leading-relaxed">
             © {currentYear} Surafel Zewdu.
             <br />
-            <span className="text-xs">
+            <span className="text-white/55">
               I made this with React and Tailwind CSS.
             </span>
           </p>
-          <span className="text-[15px]">
+          <p className="font-poppins text-sm">
             Design inspiration from{" "}
             <a
               href="https://www.fenriz-gym.com/en"
               target="_blank"
-              className="text-accent font-bold underline hover:text-primary transition-colors duration-300"
+              rel="noopener noreferrer"
+              className="text-[#f3fad2] font-semibold hover:underline underline-offset-4"
             >
               Fenriz Gym
             </a>
-          </span>
+          </p>
         </div>
       </div>
     </footer>

@@ -17,7 +17,7 @@ export default function HeroSection() {
     return () => clearInterval(timer);
   }, []);
 
-  const socialLabels = ["GitHub", "LinkedIn", "Telegram", "Email"];
+  const socialLabels = ["GitHub", "LinkedIn", "WhatsApp", "Email"];
   const verticalSocials = ContactInfos.filter((info) =>
     socialLabels.includes(info.label)
   ).sort(
