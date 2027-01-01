@@ -1,116 +1,98 @@
-import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 
+const toAbsPath = (path) => (path?.startsWith("/") ? path : `/${path}`);
+
 export default function ProjectPreview({ project }) {
-  const [currentImageIndex, setCurrentImageIndex] = useState(0);
   const navigate = useNavigate();
 
-  useEffect(() => {
-    if (!project.media || project.media.length === 0) return;
-
-    const interval = setInterval(() => {
-      setCurrentImageIndex((prev) => (prev + 1) % project.media.length);
-    }, 4000);
-
-    return () => clearInterval(interval);
-  }, [project.media]);
-
-  const currentImage =
-    project.media?.[currentImageIndex] || "/projectFallback.svg";
+  const coverImage =
+    project.media?.find((m) => !m.match(/\.(mp4|webm|ogg)$/i)) ||
+    project.media?.[0];
+  const coverSrc = coverImage ? toAbsPath(coverImage) : "/projectFallback.svg";
 
   return (
-    <>
-      <div
-        className="group border-[1px] overflow-hidden box cursor-pointer transition-all hover:border-primary/50"
-        onClick={() => navigate(`/projects/${project.slug}`)}
-      >
-        {/* Image Carousel Container */}
-        <div className="relative h-64 md:h-[500px] overflow-hidden">
-          {project.media?.[currentImageIndex]?.match(/\.(mp4|webm|ogg)$/i) ? (
-            <div className="relative w-full h-full">
-              <video
-                src={currentImage}
-                className="w-full h-full object-cover transform transition-transform duration-700 ease-in-out group-hover:scale-110"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  const video = e.target;
-                  if (video.paused) {
-                    video.play();
-                  } else {
-                    video.pause();
-                  }
-                }}
-                playsInline
-                muted
-              />
-              <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-                <div className="bg-black/30 backdrop-blur-sm p-4 rounded-full border border-white/20 group-hover:scale-110 transition-transform">
-                  <i className="fas fa-play text-white text-2xl"></i>
-                </div>
-              </div>
-            </div>
-          ) : (
-            <img
-              src={currentImage}
-              alt={project.title}
-              className="w-full h-full object-cover transform transition-transform duration-700 ease-in-out group-hover:scale-110"
-            />
+    <article
+      className="group border border-foreground bg-background btn-shadow cursor-pointer flex flex-col overflow-hidden"
+      onClick={() => navigate(`/projects/${project.slug}`)}
+    >
+      {/* Crisp 16:10 Cover Image */}
+      <div className="aspect-[16/10] bg-secondary border-b border-foreground overflow-hidden relative">
+        <img
+          src={coverSrc}
+          alt={project.title}
+          className="w-full h-full object-cover object-top block transition-transform duration-300 group-hover:scale-[1.04]"
+        />
+      </div>
+
+      {/* Card Body */}
+      <div className="p-5 flex-1 flex flex-col justify-between gap-4">
+        <div className="space-y-2.5">
+          {project.type && (
+            <span className="font-mono text-[11px] uppercase tracking-wider text-secondary-text block">
+              {project.type}
+            </span>
           )}
 
-          {/* Overlay */}
-          <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/50 to-black/90 opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex flex-col justify-between p-6 pointer-events-none">
-            <div>
-              <p className="text-sm text-white/80 line-clamp-3">
-                {project.description}
-              </p>
-            </div>
-
-            {/* Tech Stack Tags */}
-            <div className="flex flex-wrap gap-2">
-              {project.tech_stack.map((tech, idx) => (
-                <span
-                  key={idx}
-                  className="text-xs px-3 py-1 bg-primary/30 text-white border border-primary/50 backdrop-blur-sm"
-                >
-                  {tech}
-                </span>
-              ))}
-            </div>
-          </div>
-        </div>
-
-        {/* Title + Buttons */}
-        <div className="p-4 border-t border-border">
-          <h3 className="text-lg font-bold text-foreground mb-3 text-balance">
+          <h3 className="font-poppins text-lg font-bold text-foreground leading-snug">
             {project.title}
           </h3>
 
-          <div className="flex gap-3">
+          <p className="text-sm text-secondary-text leading-relaxed line-clamp-3">
+            {project.description}
+          </p>
+
+          <div className="flex flex-wrap gap-1.5 pt-1">
+            {project.tech_stack.slice(0, 3).map((tech) => (
+              <span
+                key={tech}
+                className="font-mono text-[11px] px-2 py-0.5 border border-foreground/25 text-foreground/80 bg-background"
+              >
+                {tech}
+              </span>
+            ))}
+            {project.tech_stack.length > 3 && (
+              <span className="font-mono text-[11px] px-1.5 py-0.5 text-secondary-text">
+                +{project.tech_stack.length - 3}
+              </span>
+            )}
+          </div>
+        </div>
+
+        {/* Footer Actions */}
+        <div className="flex items-center justify-between gap-3 pt-3 border-t border-foreground/15">
+          <span className="inline-flex items-center gap-1.5 font-poppins text-xs font-bold text-foreground">
+            <span>{project.caseStudy ? "Case study" : "Explore"}</span>
+            <i className="fas fa-arrow-right text-[10px] transition-transform duration-200 group-hover:translate-x-1"></i>
+          </span>
+
+          <div className="flex items-center gap-3">
             {project.liveLink && (
               <a
                 href={project.liveLink}
                 target="_blank"
+                rel="noopener noreferrer"
                 onClick={(e) => e.stopPropagation()}
-                className="flex-1 flex items-center justify-center gap-2 px-4 py-2 bg-foreground text-background hover:text-foreground animated-fill-opp transition-colors text-sm font-medium border border-primary/50"
+                className="font-mono text-xs font-bold text-secondary-text hover:text-foreground inline-flex items-center gap-1 transition-colors"
               >
-                <i className="fas fa-external-link-alt text-xs"></i>
-                Live
+                <span>Live</span>
+                <i className="fas fa-arrow-up-right-from-square text-[10px]"></i>
               </a>
             )}
             {project.githubLink && (
               <a
                 href={project.githubLink}
                 target="_blank"
+                rel="noopener noreferrer"
                 onClick={(e) => e.stopPropagation()}
-                className="flex-1 flex items-center justify-center gap-2 px-4 py-2 bg-foreground text-background hover:text-foreground animated-fill-opp transition-colors text-sm font-medium border border-primary/50"
+                className="font-mono text-xs font-bold text-secondary-text hover:text-foreground inline-flex items-center gap-1 transition-colors"
               >
                 <i className="fab fa-github text-xs"></i>
-                Code
+                <span>Code</span>
               </a>
             )}
           </div>
         </div>
       </div>
-    </>
+    </article>
   );
 }

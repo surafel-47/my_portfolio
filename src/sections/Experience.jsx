@@ -279,7 +279,7 @@ export default function Experience() {
                     }`}
                   />
                   <div
-                    className={`border border-foreground p-6 btn-shadow cursor-pointer ${
+                    className={`border border-foreground p-6 card-btn-shadow cursor-pointer ${
                       item.featured ? "bg-hero-panel/45" : "bg-background"
                     }`}
                   >
@@ -345,7 +345,7 @@ export default function Experience() {
                     aria-hidden="true"
                     className="absolute -left-[40px] sm:-left-[44px] top-6 w-3.5 h-3.5 bg-foreground border-2 border-background"
                   />
-                  <div className="border border-foreground bg-background p-6 btn-shadow cursor-pointer">
+                  <div className="border border-foreground bg-background p-6 card-btn-shadow cursor-pointer">
                     <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2 mb-3">
                       <div>
                         <h4 className="font-poppins text-lg sm:text-xl font-bold text-foreground leading-snug">

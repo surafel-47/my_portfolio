@@ -99,7 +99,7 @@ export default function SkillsSection() {
             {skills.map((skill) => (
               <article
                 key={skill.title}
-                className="group p-6 bg-background border border-foreground btn-shadow animated-fill cursor-pointer flex flex-col justify-between gap-5 text-foreground hover:text-background"
+                className="group p-6 bg-background border border-foreground card-btn-shadow animated-fill cursor-pointer flex flex-col justify-between gap-5 text-foreground hover:text-background"
               >
                 <div>
                   <div className="mb-5">
